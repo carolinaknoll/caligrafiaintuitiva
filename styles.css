@@ -89,10 +89,17 @@ nav a {
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 15px;
+  border: 2px solid transparent;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
 }
 
 nav a.ativo {
   font-weight: bold;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
 }
 
 section {
@@ -500,6 +507,14 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  nav a {
+    transition: none;
+  }
+
   .secao-revela,
   .texto-revela,
   .imagem-revela {

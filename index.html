@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body id="topo">
+<body>
 <nav>
 <a href="#topo" data-cor="#2f6fb2" data-fundo="#e1eefb">Home</a>
 <a href="#letra-bastao" data-cor="#4e9a3d" data-fundo="#e6f4df">Letra Bastão</a>
@@ -19,7 +19,7 @@
 <a href="#em-breve" data-cor="#4e9a3d" data-fundo="#e6f4df">Em breve</a>
 <a href="#autora" data-cor="#2f6fb2" data-fundo="#e1eefb">Sobre a Autora</a>
 </nav>
-<header class="header-principal">
+<header id="topo" class="header-principal">
 <img class="header-faixa" src="images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafia Intuitiva">
 <img class="header-criancas" src="images/criancas.jpg" alt="Crianças lendo, escrevendo e desenhando">
 <div class="intro-home">
@@ -128,7 +128,7 @@ a.classList.toggle('ativo',on);
 a.style.background=on?a.dataset.fundo:'';
 a.style.color=on?a.dataset.cor:'#555';
 a.style.border=on?'2px solid '+a.dataset.cor:'2px solid transparent';});}})},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+document.querySelectorAll('header[id],section[id]').forEach(s=>obs.observe(s));
 function muda(b,d){
 const imgs=b.parentElement.querySelectorAll("img");
 const i=[...imgs].findIndex(x=>x.classList.contains("on"));
