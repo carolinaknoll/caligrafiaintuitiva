@@ -109,6 +109,18 @@
 
 <footer>Caligrafia Intuitiva · Carolina Seleme Knoll</footer>
 <script>
+document.querySelectorAll('section[id]').forEach(section=>section.classList.add('secao-revela'));
+document.querySelectorAll('.header-faixa,.header-criancas').forEach(imagem=>imagem.classList.add('imagem-revela'));
+document.querySelectorAll('.intro-home h1,.intro-home p,.produto h2,.produto p,.produto .pilulas,.produto .botoes,#em-breve h2,#em-breve p,#em-breve .pilar,#autora h2,#autora p').forEach(texto=>texto.classList.add('texto-revela'));
+const revealObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visivel');
+revealObserver.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+document.querySelectorAll('.secao-revela,.texto-revela,.imagem-revela').forEach(elemento=>revealObserver.observe(elemento));
 const links=document.querySelectorAll('nav a');
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
 links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;

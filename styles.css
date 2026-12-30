@@ -447,6 +447,68 @@ footer {
   z-index: 20;
 }
 
+.secao-revela,
+.texto-revela,
+.imagem-revela {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.secao-revela {
+  transition-duration: 1s;
+}
+
+.texto-revela {
+  transition-delay: .12s;
+}
+
+.imagem-revela {
+  transform: translateY(16px) scale(.985);
+  transition-duration: 1s;
+}
+
+.header-faixa.imagem-revela {
+  transition-delay: .08s;
+}
+
+.header-criancas.imagem-revela {
+  transition-delay: .18s;
+}
+
+.secao-revela.visivel,
+.texto-revela.visivel,
+.imagem-revela.visivel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pilar.texto-revela:nth-child(2) {
+  transition-delay: .18s;
+}
+
+.pilar.texto-revela:nth-child(3) {
+  transition-delay: .24s;
+}
+
+.pilar.texto-revela:nth-child(4) {
+  transition-delay: .30s;
+}
+
+.pilar.texto-revela:nth-child(5) {
+  transition-delay: .36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secao-revela,
+  .texto-revela,
+  .imagem-revela {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 760px) {
   body {
     overflow-x: hidden;
