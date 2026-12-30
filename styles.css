@@ -1,0 +1,452 @@
+:root {
+  --azul: #C6E6FD;
+  --verde: #4e9a3d;
+  --azul-cat: #2f6fb2;
+  --vermelho: #d23b3b;
+  --rosa: #e75480;
+  --texto: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Nunito, sans-serif;
+  color: var(--texto);
+  background: var(--azul);
+}
+
+header {
+  background: var(--azul);
+  text-align: center;
+}
+
+header img {
+  max-width: 1100px;
+  width: 100%;
+  display: block;
+  margin: auto;
+}
+
+.header-principal {
+  background: #C6E6FD;
+  text-align: center;
+  padding: 28px 16px 0;
+}
+
+.header-faixa {
+  max-width: 900px;
+  width: 100%;
+  display: block;
+  margin: auto;
+}
+
+.header-criancas {
+  max-width: 1100px;
+  width: 100%;
+  display: block;
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px;
+  z-index: 10;
+}
+
+nav a {
+  text-decoration: none;
+  color: #555;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+nav a.ativo {
+  font-weight: bold;
+}
+
+section {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 40px;
+  border: 3px solid #ddd;
+  border-radius: 24px;
+  background: #fff;
+}
+
+#letra-bastao {
+  border-color: var(--verde);
+  --cor-secao: var(--verde);
+}
+
+#catolica {
+  border-color: var(--azul-cat);
+  --cor-secao: var(--azul-cat);
+}
+
+#dinossauros {
+  border-color: var(--vermelho);
+  --cor-secao: var(--vermelho);
+}
+
+#flores {
+  border-color: var(--rosa);
+  --cor-secao: var(--rosa);
+}
+
+#frutos,
+#em-breve {
+  border-color: var(--verde);
+  --cor-secao: var(--verde);
+}
+
+#autora {
+  border-color: var(--azul-cat);
+  --cor-secao: var(--azul-cat);
+}
+
+#letra-bastao .pilula,
+#frutos .pilula {
+  border-color: var(--verde);
+}
+
+#catolica .pilula {
+  border-color: var(--azul-cat);
+}
+
+#dinossauros .pilula {
+  border-color: var(--vermelho);
+}
+
+#flores .pilula {
+  border-color: var(--rosa);
+}
+
+#letra-bastao .pilulas,
+#frutos .pilulas {
+  color: var(--verde);
+}
+
+#catolica .pilulas {
+  color: var(--azul-cat);
+}
+
+#dinossauros .pilulas {
+  color: var(--vermelho);
+}
+
+#flores .pilulas {
+  color: var(--rosa);
+}
+
+#letra-bastao .botao-principal,
+#frutos .botao-principal {
+  background: var(--verde);
+}
+
+#catolica .botao-principal {
+  background: var(--azul-cat);
+}
+
+#dinossauros .botao-principal {
+  background: var(--vermelho);
+}
+
+#flores .botao-principal {
+  background: var(--rosa);
+}
+
+#letra-bastao .botao-amostra,
+#frutos .botao-amostra {
+  color: var(--verde);
+  border-color: var(--verde);
+}
+
+#catolica .botao-amostra {
+  color: var(--azul-cat);
+  border-color: var(--azul-cat);
+}
+
+#dinossauros .botao-amostra {
+  color: var(--vermelho);
+  border-color: var(--vermelho);
+}
+
+#flores .botao-amostra {
+  color: var(--rosa);
+  border-color: var(--rosa);
+}
+
+#em-breve {
+  position: relative;
+}
+
+#em-breve h2 {
+  padding-right: 110px;
+}
+
+.pilula-em-breve {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border-radius: 999px;
+  background: #e6f4df;
+  color: #35702a;
+  border: 2px solid #35702a;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.produto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.produto img.capa {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+}
+
+.faixa {
+  width: 100%;
+  max-width: 520px;
+}
+
+.pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.pilula {
+  border: 2px solid;
+  font-weight: 700;
+  color: #333;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.botoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.botao {
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: bold;
+}
+
+.botao-amostra {
+  background: #fff;
+  border: 2px solid;
+}
+
+h2 {
+  font-family: "Baloo 2", cursive;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+p {
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+.pilares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.pilar {
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.pilar-moral {
+  background: #e6f4df;
+  color: #35702a;
+  border: 2px solid #35702a;
+}
+
+.pilar-julgamento {
+  background: #e1eefb;
+  color: #245a8f;
+  border: 2px solid #245a8f;
+}
+
+.pilar-autonomia {
+  background: #fdeeda;
+  color: #a85d12;
+  border: 2px solid #a85d12;
+}
+
+.pilar-criatividade {
+  background: #efe4fa;
+  color: #6a3fa0;
+  border: 2px solid #6a3fa0;
+}
+
+.pilar-relacionamentos {
+  background: #fde6e0;
+  color: #b04a32;
+  border: 2px solid #b04a32;
+}
+
+#autora {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.foto-autora {
+  width: 280px;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid var(--azul-cat);
+}
+
+footer {
+  background: var(--azul);
+  text-align: center;
+  padding: 28px;
+}
+
+.carrossel {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.carrossel img {
+  grid-area: 1 / 1;
+  width: 100%;
+  border: 3px solid var(--cor-secao);
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateX(var(--entrada, 24px));
+  transition: opacity .42s ease, transform .42s ease;
+  pointer-events: none;
+}
+
+.carrossel img.on {
+  opacity: 1;
+  transform: translateX(0);
+  z-index: 1;
+}
+
+.carrossel img.saindo {
+  opacity: 0;
+  transform: translateX(var(--saida, -24px));
+  z-index: 2;
+}
+
+.carrossel img.entrando {
+  opacity: 0;
+}
+
+.carrossel img.entrando.on {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.carrossel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px solid var(--cor-secao);
+  background: rgba(255, 255, 255, .95);
+  color: var(--cor-secao);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
+}
+
+.carrossel button:hover {
+  background: var(--cor-secao);
+  color: #fff;
+}
+
+.carrossel .ant {
+  left: 12px;
+}
+
+.carrossel .prox {
+  right: 12px;
+}
+
+.voltar-topo {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--azul-cat);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+  z-index: 20;
+}
+
+@media (max-width: 760px) {
+  .produto {
+    grid-template-columns: 1fr;
+  }
+
+  .pilula-em-breve {
+    top: 12px;
+    right: 12px;
+  }
+
+  #em-breve h2 {
+    padding-right: 96px;
+  }
+
+  #autora {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-autora {
+    width: 100%;
+    max-width: 280px;
+  }
+}
