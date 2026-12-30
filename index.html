@@ -5,32 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caligrafia Intuitiva | Carolina Seleme Knoll</title>
 <meta name="description" content="Apostilas de caligrafia infantil em letra bastão, letras na ordem de dificuldade do traçado. Dinossauros, flores e plantas, Frutos do Espírito e a Coleção Jardim da Alma.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--azul:#C6E6FD;--verde:#4e9a3d;--azul-cat:#2f6fb2;--vermelho:#d23b3b;--rosa:#e75480;--texto:#333}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--texto);background:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,sans-serif;color:var(--texto);background:var(--azul)}
 header{background:var(--azul);text-align:center}header img{max-width:1100px;width:100%;display:block;margin:auto}
 nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;z-index:10}
 nav a{text-decoration:none;color:#555;padding:6px 14px;border-radius:999px;font-size:15px}
 nav a.ativo{font-weight:bold}
-section{max-width:1100px;margin:auto;padding:48px 20px}
+section{max-width:1100px;margin:28px auto;padding:40px;border:3px solid #ddd;border-radius:24px;background:#fff}
+#letra-bastao{border-color:var(--verde);--cor-secao:var(--verde)}#catolica{border-color:var(--azul-cat);--cor-secao:var(--azul-cat)}#dinossauros{border-color:var(--vermelho);--cor-secao:var(--vermelho)}#flores{border-color:var(--rosa);--cor-secao:var(--rosa)}#frutos,#em-breve{border-color:var(--verde);--cor-secao:var(--verde)}#autora{border-color:var(--azul-cat);--cor-secao:var(--azul-cat)}
+#letra-bastao .pilula{border-color:var(--verde)}#catolica .pilula{border-color:var(--azul-cat)}#dinossauros .pilula{border-color:var(--vermelho)}#flores .pilula{border-color:var(--rosa)}#frutos .pilula{border-color:var(--verde)}
+#em-breve{position:relative}#em-breve h2{padding-right:110px}.pilula-em-breve{position:absolute;top:18px;right:18px;border-radius:10px;background:#e6f4df;color:#35702a;border:2px solid #35702a;padding:6px 14px;font-weight:700;font-size:14px}
 .produto{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
 .produto img.capa{width:100%;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
 .faixa{width:100%;max-width:520px}
 .pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.pilula{border:2px solid;border-radius:999px;padding:5px 14px;font-size:14px;background:#fff}
+.pilula{border:2px solid;font-weight:700;color:#333;border-radius:999px;padding:5px 14px;font-size:14px;background:#fff}
 .botoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .botao{color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:bold}
 .botao.amostra{background:#fff;border:2px solid}
-h2{font-size:28px;margin:8px 0}p{line-height:1.65;font-size:17px}
+h2{font-family:"Baloo 2",cursive;font-size:30px;margin:8px 0}p{line-height:1.65;font-size:17px}
 .pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
 .pilar{border-radius:14px;padding:20px;text-align:center;font-weight:bold}
-@media(max-width:760px){.produto{grid-template-columns:1fr}}
+@media(max-width:760px){.produto{grid-template-columns:1fr}.pilula-em-breve{top:12px;right:12px}#em-breve h2{padding-right:96px}}
 footer{background:var(--azul);text-align:center;padding:28px}
+.carrossel{position:relative;display:grid;overflow:hidden;border-radius:12px}.carrossel img{grid-area:1/1;width:100%;border:3px solid #ddd;border-radius:12px;opacity:0;transform:translateX(var(--entrada,24px));transition:opacity .42s ease,transform .42s ease;pointer-events:none}.carrossel img.on{opacity:1;transform:translateX(0);z-index:1}.carrossel img.saindo{opacity:0;transform:translateX(var(--saida,-24px));z-index:2}.carrossel img.entrando{opacity:0}.carrossel img.entrando.on{opacity:1;transform:translateX(0)}.carrossel button{position:absolute;top:50%;transform:translateY(-50%);border:2px solid #333;background:rgba(255,255,255,.95);color:#333;width:42px;height:42px;border-radius:50%;font-size:24px;font-weight:700;line-height:1;cursor:pointer;z-index:3;box-shadow:0 3px 10px rgba(0,0,0,.18)}.carrossel button:hover{background:#333;color:#fff}.carrossel .ant{left:12px}.carrossel .prox{right:12px}
+.carrossel img{border-color:var(--cor-secao)}.carrossel button{border-color:var(--cor-secao);color:var(--cor-secao)}.carrossel button:hover{background:var(--cor-secao);color:#fff}
 </style>
 </head>
-<body>
-<header><img src="images/topo.jpg" alt="Caligrafia Intuitiva, crianças lendo, escrevendo e desenhando"></header>
+<body id="topo">
 <nav>
+<a href="#topo" data-cor="#2f6fb2" data-fundo="#e1eefb">Home</a>
 <a href="#letra-bastao" data-cor="#4e9a3d" data-fundo="#e6f4df">Letra Bastão</a>
 <a href="#catolica" data-cor="#2f6fb2" data-fundo="#e1eefb">Edição Católica</a>
 <a href="#dinossauros" data-cor="#d23b3b" data-fundo="#fbe3e3">Dinossauros</a>
@@ -39,9 +45,14 @@ footer{background:var(--azul);text-align:center;padding:28px}
 <a href="#em-breve" data-cor="#4e9a3d" data-fundo="#e6f4df">Em breve</a>
 <a href="#autora" data-cor="#2f6fb2" data-fundo="#e1eefb">Sobre a Autora</a>
 </nav>
+<header style="background:#C6E6FD;text-align:center;padding:28px 16px 0">
+<img src="images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafia Intuitiva" style="max-width:900px;width:100%;display:block;margin:auto">
+<img src="images/criancas.jpg" alt="Crianças lendo, escrevendo e desenhando" style="max-width:1100px;width:100%;display:block;margin:auto">
+</header>
+
 
 <section id="letra-bastao" class="produto">
-<img class="capa" src="images/1-laica-1-capa.jpg" alt="Capa Letra Bastão">
+<div class="carrossel"><img class="on" src="images/1-laica-1-capa.jpg" alt="Capa Letra Bastão"><img src="images/1-laica-2-pagina.jpg" alt=""><img src="images/1-laica-3-pagina.jpg" alt=""><button class="ant" onclick="muda(this,-1)">‹</button><button class="prox" onclick="muda(this,1)">›</button></div>
 <div><img class="faixa" src="images/titulo-letra-bastao.jpg" alt="Letra Bastão">
 <h2>Um ano inteiro de caligrafia, pronto para imprimir</h2>
 <div class="pilulas" style="color:var(--verde)">
@@ -52,7 +63,7 @@ footer{background:var(--azul);text-align:center;padding:28px}
 </section>
 
 <section id="catolica" class="produto">
-<img class="capa" src="images/2-catolica-1-capa.jpg" alt="Capa Edição Católica">
+<div class="carrossel"><img class="on" src="images/2-catolica-1-capa.jpg" alt="Capa Edição Católica"><img src="images/2-catolica-2-pagina.jpg" alt=""><img src="images/2-catolica-3-pagina.jpg" alt=""><button class="ant" onclick="muda(this,-1)">‹</button><button class="prox" onclick="muda(this,1)">›</button></div>
 <div><img class="faixa" src="images/titulo-letra-bastao-catolica.jpg" alt="Letra Bastão Católica">
 <h2>O mesmo método, com a fé no centro</h2>
 <div class="pilulas" style="color:var(--azul-cat)">
@@ -63,7 +74,7 @@ footer{background:var(--azul);text-align:center;padding:28px}
 </section>
 
 <section id="dinossauros" class="produto">
-<img class="capa" src="images/3-dinossauros-1-capa.jpg" alt="Capa Dinossauros">
+<div class="carrossel"><img class="on" src="images/3-dinossauros-1-capa.jpg" alt="Capa Dinossauros"><img src="images/3-dinossauros-2-trilha.jpg" alt=""><img src="images/3-dinossauros-3-pagina.jpg" alt=""><button class="ant" onclick="muda(this,-1)">‹</button><button class="prox" onclick="muda(this,1)">›</button></div>
 <div><img class="faixa" src="images/titulo-dinossauros.jpg" alt="Dinossauros">
 <h2>Uma aventura jurássica para treinar a escrita</h2>
 <div class="pilulas" style="color:var(--vermelho)">
@@ -74,7 +85,7 @@ footer{background:var(--azul);text-align:center;padding:28px}
 </section>
 
 <section id="flores" class="produto">
-<img class="capa" src="images/4-flores-1-capa.jpg" alt="Capa Flores e Plantas">
+<div class="carrossel"><img class="on" src="images/4-flores-1-capa.jpg" alt="Capa Flores e Plantas"><img src="images/4-flores-2-trilha.jpg" alt=""><img src="images/4-flores-3-pagina.jpg" alt=""><button class="ant" onclick="muda(this,-1)">‹</button><button class="prox" onclick="muda(this,1)">›</button></div>
 <div><img class="faixa" src="images/titulo-flores.jpg" alt="Flores e Plantas">
 <h2>Um jardim para pintar e escrever</h2>
 <div class="pilulas" style="color:var(--rosa)">
@@ -85,7 +96,7 @@ footer{background:var(--azul);text-align:center;padding:28px}
 </section>
 
 <section id="frutos" class="produto">
-<img class="capa" src="images/5-frutos-1-capa.jpg" alt="Capa Frutos do Espírito">
+<div class="carrossel"><img class="on" src="images/5-frutos-1-capa.jpg" alt="Capa Frutos do Espírito"><img src="images/5-frutos-2-trilha.jpg" alt=""><img src="images/5-frutos-3-amor.jpg" alt=""><button class="ant" onclick="muda(this,-1)">‹</button><button class="prox" onclick="muda(this,1)">›</button></div>
 <div><img class="faixa" src="images/titulo-frutos.jpg" alt="Frutos do Espírito">
 <h2>Uma jornada de fé, virtudes e escrita</h2>
 <div class="pilulas" style="color:var(--verde)">
@@ -96,22 +107,26 @@ footer{background:var(--azul);text-align:center;padding:28px}
 </section>
 
 <section id="em-breve">
+<span class="pilula-em-breve">Em breve</span>
 <h2>Em breve: Coleção Jardim da Alma</h2>
 <p>Com a inteligência artificial, a educação das crianças vai precisar mudar. Não bastará decorar respostas: será preciso formar o julgamento, o caráter e a capacidade de pensar. É para isso que estamos construindo a Coleção Jardim da Alma, um material de formação integral em cinco pilares. Cada pilar em três níveis, dos 4 aos 14 anos, com uma virtude ou tema por semana, histórias, perguntas para conversar em família e gestos concretos para viver em casa. O primeiro volume, Formação Moral, já está sendo finalizado. Em breve aqui.</p>
 <div class="pilares">
-<div class="pilar" style="background:#e6f4df;color:#35702a">Formação Moral</div>
-<div class="pilar" style="background:#e1eefb;color:#245a8f">Julgamento e Discernimento</div>
-<div class="pilar" style="background:#fdeeda;color:#a85d12">Autonomia Intelectual e Mundo</div>
-<div class="pilar" style="background:#efe4fa;color:#6a3fa0">Criatividade</div>
-<div class="pilar" style="background:#fde6e0;color:#b04a32">Relacionamentos Humanos</div>
+<div class="pilar" style="background:#e6f4df;color:#35702a;border:2px solid #35702a">Formação Moral</div>
+<div class="pilar" style="background:#e1eefb;color:#245a8f;border:2px solid #245a8f">Julgamento e Discernimento</div>
+<div class="pilar" style="background:#fdeeda;color:#a85d12;border:2px solid #a85d12">Autonomia Intelectual e Mundo</div>
+<div class="pilar" style="background:#efe4fa;color:#6a3fa0;border:2px solid #6a3fa0">Criatividade</div>
+<div class="pilar" style="background:#fde6e0;color:#b04a32;border:2px solid #b04a32">Relacionamentos Humanos</div>
 </div>
 </section>
 
-<section id="autora">
+<section id="autora" style="display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center">
+<img src="images/autora.jpg" alt="Carolina Seleme Knoll" style="width:280px;height:340px;object-fit:cover;border-radius:20px;border:3px solid var(--azul-cat)">
+<div>
 <h2>Conheça a Autora</h2>
 <p>Idealizadora do método Caligrafia Intuitiva, Carolina criou materiais que unem a dificuldade gradual dos traçados a temas belos, ligados ao que cada criança vive e ama. O propósito é transformar a alfabetização e o treino da escrita num momento de prazer, conexão e tranquilidade.</p>
 <p>Enquanto muitos materiais apresentam as letras na sequência alfabética, Caligrafia Intuitiva respeita o ritmo natural de cada criança e ensina as letras na ordem de dificuldade do traçado, construindo uma base sólida para uma letra bastão legível e confiante.</p>
 <p>Carolina é mãe de dois e estuda sobre alfabetização, educação personalizada e formação integral das crianças desde 2020.</p>
+</div>
 </section>
 
 <footer>Caligrafia Intuitiva · Carolina Seleme Knoll</footer>
@@ -124,6 +139,28 @@ a.style.background=on?a.dataset.fundo:'';
 a.style.color=on?a.dataset.cor:'#555';
 a.style.border=on?'2px solid '+a.dataset.cor:'2px solid transparent';});}})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+function muda(b,d){
+const imgs=b.parentElement.querySelectorAll("img");
+const i=[...imgs].findIndex(x=>x.classList.contains("on"));
+const atual=imgs[i];
+const seguinte=imgs[(i+d+imgs.length)%imgs.length];
+if(atual===seguinte)return;
+atual.style.setProperty("--entrada",d>0?"24px":"-24px");
+atual.style.setProperty("--saida",d>0?"-24px":"24px");
+seguinte.style.setProperty("--entrada",d>0?"24px":"-24px");
+atual.classList.remove("entrando");
+atual.classList.add("saindo");
+atual.classList.remove("on");
+seguinte.classList.remove("saindo");
+seguinte.classList.add("entrando");
+void seguinte.offsetWidth;
+seguinte.classList.add("on");
+window.setTimeout(()=>{
+atual.classList.remove("saindo");
+seguinte.classList.remove("entrando");
+},420);
+}
 </script>
+<a href="#topo" aria-label="Voltar ao topo" style="position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--azul-cat);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:20">↑</a>
 </body>
 </html>
