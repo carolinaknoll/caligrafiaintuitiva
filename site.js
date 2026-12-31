@@ -117,8 +117,25 @@ function nav(locale, page) {
 
 function productCard(product, locale) {
   const data = localeData[locale];
-  const productImageBase = locale === "pt" ? "/images/pt" : "/images";
-  const images = product.images.map((name, index) =>
+  const carouselNames = {
+    es: {
+      "letra-bastao": ["1-imprenta-1-portada.jpg","1-imprenta-2-pagina.jpg","1-imprenta-3-pagina.jpg"],
+      "catolica": ["2-catolica-1-portada.jpg","2-catolica-2-pagina.jpg","2-catolica-3-pagina.jpg"],
+      "dinossauros": ["3-dinosaurios-1-portada.jpg","3-dinosaurios-2-trilha.jpg","3-dinosaurios-3-pagina.jpg"],
+      "flores": ["4-flores-1-portada.jpg","4-flores-2-trilha.jpg","4-flores-3-pagina.jpg"],
+      "frutos": ["5-frutos-1-portada.jpg","5-frutos-2-trilha.jpg","5-frutos-3-amor.jpg"]
+    },
+    en: {
+      "letra-bastao": ["1-print-1-cover.jpg","1-print-2-page.jpg","1-print-3-page.jpg"],
+      "catolica": ["2-catholic-1-cover.jpg","2-catholic-2-page.jpg","2-catholic-3-page.jpg"],
+      "dinossauros": ["3-dinosaurs-1-cover.jpg","3-dinosaurs-2-trail.jpg","3-dinosaurs-3-page.jpg"],
+      "flores": ["4-flowers-1-cover.jpg","4-flowers-2-trail.jpg","4-flowers-3-page.jpg"],
+      "frutos": ["5-fruits-1-cover.jpg","5-fruits-2-trail.jpg","5-fruits-3-love.jpg"]
+    }
+  };
+  const productImageBase = locale === "pt" ? "/images/pt" : `/images/${locale}`;
+  const localizedImageNames = carouselNames[locale]?.[product.id] || product.images;
+  const images = localizedImageNames.map((name, index) =>
     `<img class="${index === 0 ? "on" : ""}" src="${productImageBase}/${name}" alt="${index === 0 ? product.title : ""}">`
   ).join("");
   const titleImages = locale === "es"
