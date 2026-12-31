@@ -149,9 +149,9 @@ function productCard(product, locale) {
   const titleImage = titleImages[product.id];
   const titleBase = locale === "es" ? "/images/es" : locale === "en" ? "/images/en" : "/images/pt";
   return `<section id="${product.id}" class="produto">
+    ${titleImage ? `<img class="produto-faixa" src="${titleBase}/${titleImage.file}" alt="${titleImage.alt}">` : ""}
     <div class="carrossel">${images}<button class="ant" onclick="muda(this,-1)" aria-label="Anterior">‹</button><button class="prox" onclick="muda(this,1)" aria-label="Próximo">›</button></div>
     <div>
-      ${titleImage ? `<img class="faixa" src="${titleBase}/${titleImage.file}" alt="${titleImage.alt}">` : ""}
       ${locale !== "pt" ? `<h2>${product.title}</h2>` : ""}
       <h2>${product.heading}</h2>
       <div class="pilulas">${product.pills.map(pill => `<span class="pilula">${pill}</span>`).join("")}</div>

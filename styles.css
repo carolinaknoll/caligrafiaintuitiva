@@ -280,8 +280,31 @@ section {
 .produto {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 36px;
+  gap: 0 36px;
   align-items: center;
+  padding: 0 40px 40px;
+}
+
+.produto {
+  grid-template-areas:
+    "faixa faixa"
+    "carrossel texto";
+}
+
+.produto > .produto-faixa {
+  grid-area: faixa;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.produto > .carrossel {
+  grid-area: carrossel;
+}
+
+.produto > div:last-child {
+  grid-area: texto;
 }
 
 .produto img.capa {
@@ -294,6 +317,7 @@ section {
   width: 100%;
   max-width: 520px;
 }
+
 
 .pilulas {
   display: flex;
@@ -620,7 +644,12 @@ footer {
 
   .produto {
     grid-template-columns: 1fr;
-    gap: 22px;
+    grid-template-areas:
+      "faixa"
+      "carrossel"
+      "texto";
+    gap: 0;
+    padding: 0 18px 24px;
   }
 
   .faixa {
