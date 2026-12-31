@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "browser-sync start --server --files \"*.html,*.css,images/**/*\" --port 3000 --no-notify"
+    "start": "browser-sync start --server --files \"**/*.html,**/*.css,**/*.js,images/**/*\" --port 3000 --no-notify"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4"
