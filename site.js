@@ -173,7 +173,7 @@ function productCard(product, locale) {
       <h2>${product.heading}</h2>
       <div class="pilulas">${product.pills.map(pill => `<span class="pilula">${pill}</span>`).join("")}</div>
       <p>${product.text}</p>
-      <div class="botoes"><a class="botao botao-amostra" href="${product.sample}">${data.labels.sample}</a><a class="botao botao-principal" href="${product.buy}" target="_blank" rel="noopener">${data.labels.buy}</a></div>
+      <div class="botoes"><a class="botao botao-amostra" href="${product.sample}" target="_blank" rel="noopener">${data.labels.sample}</a><a class="botao botao-principal" href="${product.buy}" target="_blank" rel="noopener">${data.labels.buy}</a></div>
     </div>
   </section>`;
 }
