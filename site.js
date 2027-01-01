@@ -200,6 +200,308 @@ function muda(button, direction) {
   }, 420);
 }
 
+function homePt(data) {
+  const tags = {
+    "letra-bastao": "Anual · 36 semanas",
+    "catolica": "Anual · 36 semanas",
+    "dinossauros": "Temática · 51 páginas",
+    "flores": "Temática · 51 páginas",
+    "frutos": "Temática · 61 páginas"
+  };
+  const cards = products.pt.map(product => `
+    <article class="home-card home-card-${product.id}">
+      <img src="/images/pt/${product.images[0]}" alt="Capa da apostila ${product.title}">
+      <div class="home-card-body">
+        <span class="home-tag">${tags[product.id]}</span>
+        <h3>${product.title}</h3>
+        <p>${product.text}</p>
+        <div class="home-actions">
+          <a class="botao botao-amostra" href="${product.sample}" target="_blank" rel="noopener">${data.labels.sample}</a>
+          <a class="botao botao-principal" href="${product.buy}" target="_blank" rel="noopener">${data.labels.buy}</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  return `<header id="topo" class="home-hero">
+    <div class="home-wrap">
+      <img class="home-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafia Intuitiva">
+      <h1>${data.home.title}</h1>
+      <p>${data.home.text}</p>
+      <div class="home-ctas">
+        <a class="home-btn home-btn-main" href="#apostilas">Conheça as apostilas</a>
+        <a class="home-btn home-btn-ghost" href="#metodo">Como funciona o método</a>
+      </div>
+      <div class="home-trust">
+        <span>✓ PDF para imprimir quantas vezes quiser</span>
+        <span>✓ Acesso imediato por e-mail</span>
+        <span>✓ Garantia de 7 dias</span>
+      </div>
+      <img class="home-kids" src="/images/criancas.jpg" alt="${data.home.authorAlt}">
+    </div>
+  </header>
+  <section class="home-metodo" id="metodo">
+    <div class="home-wrap">
+      <h2>Por que na ordem de dificuldade?</h2>
+      <p class="home-lead">A maioria dos cadernos segue o alfabeto: A, B, C… Mas o “a” e o “g” são muito mais difíceis de traçar do que o “l” e o “i”. Aqui a criança começa pelo que consegue fazer e avança quando está pronta.</p>
+      <div class="home-steps">
+        <div class="home-step"><div class="home-letters">l i t</div><b>1. Linhas retas</b><p>Traços em pé e deitados, os primeiros que a mão domina.</p></div>
+        <div class="home-step"><div class="home-letters">v x k</div><b>2. Linhas inclinadas</b><p>Diagonais que exigem mais controle.</p></div>
+        <div class="home-step"><div class="home-letters">o c e</div><b>3. Curvas</b><p>Círculos e meias-luas, com setinhas de começo e fim.</p></div>
+        <div class="home-step"><div class="home-letters">s g &amp;</div><b>4. Combinações</b><p>As letras mais desafiadoras, depois que a criança já tem segurança.</p></div>
+      </div>
+      <p class="home-compare">Resultado: menos frustração, mais confiança e uma letra que melhora semana a semana.</p>
+    </div>
+  </section>
+  <section class="home-apostilas" id="apostilas">
+    <div class="home-wrap">
+      <h2>Escolha a sua apostila</h2>
+      <p class="home-lead">Veja a amostra grátis antes de comprar.</p>
+      <div class="home-grid">${cards}</div>
+    </div>
+  </section>
+  <section class="home-como">
+    <div class="home-wrap">
+      <h2>Como funciona</h2>
+      <p class="home-lead">Simples e rápido, sem frete e sem espera.</p>
+      <div class="home-how">
+        <div><div class="home-number">1</div><b>Escolha e compre</b><p>Pagamento seguro pela Hotmart.</p></div>
+        <div><div class="home-number">2</div><b>Receba por e-mail</b><p>O acesso ao PDF chega na hora.</p></div>
+        <div><div class="home-number">3</div><b>Imprima e comece</b><p>Imprima em casa quantas vezes precisar.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="home-autora">
+    <div class="home-wrap home-author-grid">
+      <img src="/images/autora.jpg" alt="Carolina Seleme Knoll">
+      <div>
+        <h2>Quem criou</h2>
+        <p>Carolina Seleme Knoll é mãe de dois e estuda alfabetização, educação personalizada e formação integral das crianças desde 2020. Criou o método Caligrafia Intuitiva para unir a dificuldade gradual do traçado a temas belos, ligados ao que cada criança vive e ama.</p>
+        <p><a class="home-btn home-btn-ghost" href="/sobre.html">Conheça a história</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="home-faq">
+    <div class="home-wrap home-faq-wrap">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Para qual idade são as apostilas?</summary><p>São indicadas para crianças de 4 a 14 anos. A idade ideal depende da fase de desenvolvimento da escrita de cada criança.</p></details>
+      <details><summary>A apostila é física ou digital?</summary><p>É um arquivo PDF para imprimir em casa ou numa gráfica, em papel A4.</p></details>
+      <details><summary>Posso imprimir mais de uma vez?</summary><p>Sim, para uso da sua família. Basta imprimir novamente qualquer página que precise ser repetida.</p></details>
+      <details><summary>Como recebo o arquivo?</summary><p>Após a confirmação do pagamento, a Hotmart envia o acesso para o seu e-mail.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia para solicitar o reembolso direto pela Hotmart.</p></details>
+      <details><summary>Qual a diferença entre a anual e as temáticas?</summary><p>A anual é um curso completo de caligrafia para um ano letivo, em 36 semanas. As temáticas são apostilas menores, com um tema que motiva a criança.</p></details>
+    </div>
+  </section>
+  <section class="home-jardim">
+    <div class="home-wrap home-jardim-wrap">
+      <h2>Em breve: Coleção Jardim da Alma</h2>
+      <p class="home-lead">Formação integral em cinco pilares, dos 4 aos 14 anos, com uma virtude ou tema por semana.</p>
+      <a class="home-btn home-btn-main" href="mailto:caligrafiaintuitiva@gmail.com?subject=Aviso%20sobre%20Jardim%20da%20Alma">Quero receber novidades</a>
+    </div>
+  </section>`;
+}
+
+function homeEs(data) {
+  const tags = {
+    "letra-bastao": "Anual · 36 semanas",
+    "catolica": "Anual · 36 semanas",
+    "dinossauros": "Temático · 51 páginas",
+    "flores": "Temático · 51 páginas",
+    "frutos": "Temático · 61 páginas"
+  };
+  const cards = products.es.map(product => `
+    <article class="home-card home-card-${product.id}">
+      <img src="/images/es/${({ "letra-bastao": "1-imprenta-1-portada.jpg", catolica: "2-catolica-1-portada.jpg", dinossauros: "3-dinosaurios-1-portada.jpg", flores: "4-flores-1-portada.jpg", frutos: "5-frutos-1-portada.jpg" })[product.id]}" alt="Portada de ${product.title}">
+      <div class="home-card-body">
+        <span class="home-tag">${tags[product.id]}</span>
+        <h3>${product.title}</h3>
+        <p>${product.text}</p>
+        <div class="home-actions">
+          <a class="botao botao-amostra" href="${product.sample}" target="_blank" rel="noopener">${data.labels.sample}</a>
+          <a class="botao botao-principal" href="${product.buy}" target="_blank" rel="noopener">${data.labels.buy}</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  return `<header id="topo" class="home-hero">
+    <div class="home-wrap">
+      <img class="home-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafía Intuitiva">
+      <h1>${data.home.title}</h1>
+      <p>${data.home.text}</p>
+      <div class="home-ctas">
+        <a class="home-btn home-btn-main" href="#apostilas">Conoce los cuadernillos</a>
+        <a class="home-btn home-btn-ghost" href="#metodo">Cómo funciona el método</a>
+      </div>
+      <div class="home-trust">
+        <span>✓ PDF para imprimir tantas veces como quieras</span>
+        <span>✓ Acceso inmediato por correo electrónico</span>
+        <span>✓ Garantía de 7 días</span>
+      </div>
+      <img class="home-kids" src="/images/criancas.jpg" alt="${data.home.authorAlt}">
+    </div>
+  </header>
+  <section class="home-metodo" id="metodo">
+    <div class="home-wrap">
+      <h2>¿Por qué en orden de dificultad?</h2>
+      <p class="home-lead">La mayoría de los cuadernillos sigue el alfabeto: A, B, C… Pero algunas letras son mucho más difíciles de trazar que otras. Aquí el niño comienza por los trazos que puede hacer y avanza cuando está preparado.</p>
+      <div class="home-steps">
+        <div class="home-step"><div class="home-letters">l i t</div><b>1. Líneas rectas</b><p>Los primeros trazos verticales y horizontales.</p></div>
+        <div class="home-step"><div class="home-letters">v x k</div><b>2. Líneas inclinadas</b><p>Diagonales que requieren mayor control.</p></div>
+        <div class="home-step"><div class="home-letters">o c e</div><b>3. Curvas</b><p>Círculos y medios círculos con indicaciones de inicio y final.</p></div>
+        <div class="home-step"><div class="home-letters">s g &amp;</div><b>4. Combinaciones</b><p>Las letras más desafiantes, cuando el niño ya tiene seguridad.</p></div>
+      </div>
+      <p class="home-compare">Resultado: menos frustración, más confianza y una letra que mejora semana a semana.</p>
+    </div>
+  </section>
+  <section class="home-apostilas" id="apostilas">
+    <div class="home-wrap">
+      <h2>Elige tu cuadernillo</h2>
+      <p class="home-lead">Consulta la muestra gratis antes de comprar.</p>
+      <div class="home-grid">${cards}</div>
+    </div>
+  </section>
+  <section class="home-como">
+    <div class="home-wrap">
+      <h2>Cómo funciona</h2>
+      <p class="home-lead">Simple y rápido, sin envío ni espera.</p>
+      <div class="home-how">
+        <div><div class="home-number">1</div><b>Elige y compra</b><p>Pago seguro a través de Hotmart.</p></div>
+        <div><div class="home-number">2</div><b>Recibe por correo</b><p>El acceso al PDF llega enseguida.</p></div>
+        <div><div class="home-number">3</div><b>Imprime y comienza</b><p>Imprime en casa tantas veces como necesites.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="home-autora">
+    <div class="home-wrap home-author-grid">
+      <img src="/images/autora.jpg" alt="Carolina Seleme Knoll">
+      <div><h2>Quién creó el método</h2><p>Carolina Seleme Knoll es madre de dos hijos y desde 2020 estudia alfabetización, educación personalizada y formación integral infantil. Creó Caligrafía Intuitiva para unir la dificultad gradual de los trazos con temas hermosos relacionados con la vida y los intereses de cada niño.</p><p><a class="home-btn home-btn-ghost" href="/es/sobre.html">Conoce su historia</a></p></div>
+    </div>
+  </section>
+  <section class="home-faq">
+    <div class="home-wrap home-faq-wrap">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Para qué edad son los cuadernillos?</summary><p>Están indicados para niños de 4 a 14 años. La edad ideal depende de la etapa de desarrollo de la escritura de cada niño.</p></details>
+      <details><summary>¿El cuadernillo es físico o digital?</summary><p>Es un archivo PDF para imprimir en casa o en una imprenta, en papel A4.</p></details>
+      <details><summary>¿Puedo imprimirlo varias veces?</summary><p>Sí, para uso de tu familia. Puedes imprimir de nuevo cualquier página que necesite repetirse.</p></details>
+      <details><summary>¿Cómo recibo el archivo?</summary><p>Después de confirmar el pago, Hotmart envía el acceso a tu correo electrónico.</p></details>
+      <details><summary>¿Qué pasa si no me gusta?</summary><p>Tienes 7 días de garantía para solicitar el reembolso directamente a través de Hotmart.</p></details>
+      <details><summary>¿Cuál es la diferencia entre el anual y los temáticos?</summary><p>El anual es un curso completo de caligrafía para todo el año escolar, en 36 semanas. Los temáticos son cuadernillos más breves con un tema motivador.</p></details>
+    </div>
+  </section>
+  <section class="home-jardim">
+    <div class="home-wrap home-jardim-wrap">
+      <h2>Próximamente: Colección Jardín del Alma</h2>
+      <p class="home-lead">Formación integral en cinco pilares, de 4 a 14 años, con una virtud o tema por semana.</p>
+      <a class="home-btn home-btn-main" href="mailto:caligrafiaintuitiva@gmail.com?subject=Aviso%20sobre%20Jardín%20del%20Alma">Quiero recibir novedades</a>
+    </div>
+  </section>`;
+}
+
+function homeEn(data) {
+  const tags = {
+    "letra-bastao": "Annual · 36 weeks",
+    "catolica": "Annual · 36 weeks",
+    "dinossauros": "Themed · 51 pages",
+    "flores": "Themed · 51 pages",
+    "frutos": "Themed · 61 pages"
+  };
+  const covers = {
+    "letra-bastao": "1-print-1-cover.jpg",
+    catolica: "2-catholic-1-cover.jpg",
+    dinossauros: "3-dinosaurs-1-cover.jpg",
+    flores: "4-flowers-1-cover.jpg",
+    frutos: "5-fruits-1-cover.jpg"
+  };
+  const cards = products.en.map(product => `
+    <article class="home-card home-card-${product.id}">
+      <img src="/images/en/${covers[product.id]}" alt="${product.title} workbook cover">
+      <div class="home-card-body">
+        <span class="home-tag">${tags[product.id]}</span>
+        <h3>${product.title}</h3>
+        <p>${product.text}</p>
+        <div class="home-actions">
+          <a class="botao botao-amostra" href="${product.sample}" target="_blank" rel="noopener">${data.labels.sample}</a>
+          <a class="botao botao-principal" href="${product.buy}" target="_blank" rel="noopener">${data.labels.buy}</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  return `<header id="topo" class="home-hero">
+    <div class="home-wrap">
+      <img class="home-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Intuitive Handwriting">
+      <h1>${data.home.title}</h1>
+      <p>${data.home.text}</p>
+      <div class="home-ctas">
+        <a class="home-btn home-btn-main" href="#apostilas">Explore the workbooks</a>
+        <a class="home-btn home-btn-ghost" href="#metodo">How the method works</a>
+      </div>
+      <div class="home-trust">
+        <span>✓ PDF to print as many times as you wish</span>
+        <span>✓ Immediate access by email</span>
+        <span>✓ 7-day guarantee</span>
+      </div>
+      <img class="home-kids" src="/images/criancas.jpg" alt="${data.home.authorAlt}">
+    </div>
+  </header>
+  <section class="home-metodo" id="metodo">
+    <div class="home-wrap">
+      <h2>Why in order of difficulty?</h2>
+      <p class="home-lead">Most workbooks follow the alphabet: A, B, C… But some letters are much harder to trace than others. Here children begin with strokes they can manage and advance when they are ready.</p>
+      <div class="home-steps">
+        <div class="home-step"><div class="home-letters">l i t</div><b>1. Straight lines</b><p>Vertical and horizontal strokes.</p></div>
+        <div class="home-step"><div class="home-letters">v x k</div><b>2. Slanted lines</b><p>Diagonals that require more control.</p></div>
+        <div class="home-step"><div class="home-letters">o c e</div><b>3. Curves</b><p>Circles and half-circles with start and end arrows.</p></div>
+        <div class="home-step"><div class="home-letters">s g &amp;</div><b>4. Combinations</b><p>The more challenging letters, once confidence is built.</p></div>
+      </div>
+      <p class="home-compare">Result: less frustration, more confidence, and handwriting that improves week by week.</p>
+    </div>
+  </section>
+  <section class="home-apostilas" id="apostilas">
+    <div class="home-wrap">
+      <h2>Choose your workbook</h2>
+      <p class="home-lead">View the free sample before buying.</p>
+      <div class="home-grid">${cards}</div>
+    </div>
+  </section>
+  <section class="home-como">
+    <div class="home-wrap">
+      <h2>How it works</h2>
+      <p class="home-lead">Simple and fast, with no shipping or waiting.</p>
+      <div class="home-how">
+        <div><div class="home-number">1</div><b>Choose and buy</b><p>Secure payment through Hotmart.</p></div>
+        <div><div class="home-number">2</div><b>Receive by email</b><p>The PDF access arrives right away.</p></div>
+        <div><div class="home-number">3</div><b>Print and begin</b><p>Print at home as many times as needed.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="home-autora">
+    <div class="home-wrap home-author-grid">
+      <img src="/images/autora.jpg" alt="Carolina Seleme Knoll">
+      <div><h2>Who created it</h2><p>Carolina Seleme Knoll is a mother of two who has studied literacy, personalized education, and integral child development since 2020. She created Intuitive Handwriting to combine gradual stroke difficulty with beautiful themes connected to what each child experiences and loves.</p><p><a class="home-btn home-btn-ghost" href="/en/about.html">Learn the story</a></p></div>
+    </div>
+  </section>
+  <section class="home-faq">
+    <div class="home-wrap home-faq-wrap">
+      <h2>Frequently asked questions</h2>
+      <details><summary>What ages are the workbooks for?</summary><p>They are designed for children ages 4 to 14. The ideal stage depends on each child's handwriting development.</p></details>
+      <details><summary>Is the workbook physical or digital?</summary><p>It is a PDF file to print at home or at a print shop, on A4 paper.</p></details>
+      <details><summary>Can I print it more than once?</summary><p>Yes, for use within your family. You can reprint any page that needs to be repeated.</p></details>
+      <details><summary>How do I receive the file?</summary><p>After payment is confirmed, Hotmart sends access to your email.</p></details>
+      <details><summary>What if I do not like it?</summary><p>You have a 7-day guarantee to request a refund directly through Hotmart.</p></details>
+      <details><summary>What is the difference between annual and themed workbooks?</summary><p>The annual workbook is a complete handwriting curriculum for the school year, in 36 weeks. The themed workbooks are shorter and built around a motivating theme.</p></details>
+    </div>
+  </section>
+  <section class="home-jardim">
+    <div class="home-wrap home-jardim-wrap">
+      <h2>Coming soon: Soul Garden Collection</h2>
+      <p class="home-lead">Integral education across five pillars, for ages 4 to 14, with one virtue or theme per week.</p>
+      <a class="home-btn home-btn-main" href="mailto:caligrafiaintuitiva@gmail.com?subject=Updates%20about%20Soul%20Garden">I want to receive updates</a>
+    </div>
+  </section>`;
+}
+
 function render() {
   const locale = document.body.dataset.locale;
   const page = document.body.dataset.page;
@@ -207,11 +509,7 @@ function render() {
   let content = nav(locale, page);
 
   if (page === "home") {
-    content += `<header id="topo" class="header-principal">
-      <img class="header-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafia Intuitiva">
-      <img class="header-criancas" src="/images/criancas.jpg" alt="${data.home.authorAlt}">
-      <div class="intro-home"><h1>${data.home.title}</h1><p>${data.home.text}</p></div>
-    </header>`;
+    content += locale === "pt" ? homePt(data) : locale === "es" ? homeEs(data) : homeEn(data);
   } else if (page === "annual" || page === "themed") {
     content += `<h1 class="page-title">${data.pageTitles[page]}</h1><p class="page-intro">${data.intro[page]}</p>`;
     content += products[locale].filter(product => product.category === page).map(product => productCard(product, locale)).join("");
@@ -227,7 +525,11 @@ function render() {
       <div><h2>${data.labels.authorTitle}</h2>${data.author.map(paragraph => `<p>${paragraph}</p>`).join("")}</div>
     </section>`;
   }
-  content += `<footer>${data.footer}</footer>`;
+  content += locale === "pt"
+    ? `<footer><p>${data.footer}</p><p><a href="https://instagram.com/caligrafiaintuitiva" target="_blank" rel="noopener">Instagram @caligrafiaintuitiva</a> · <a href="mailto:caligrafiaintuitiva@gmail.com">Contato</a></p></footer>`
+    : locale === "es"
+      ? `<footer><p>${data.footer}</p><p><a href="https://instagram.com/caligrafiaintuitiva" target="_blank" rel="noopener">Instagram @caligrafiaintuitiva</a> · <a href="mailto:caligrafiaintuitiva@gmail.com">Contacto</a></p></footer>`
+      : `<footer><p>${data.footer}</p><p><a href="https://instagram.com/caligrafiaintuitiva" target="_blank" rel="noopener">Instagram @caligrafiaintuitiva</a> · <a href="mailto:caligrafiaintuitiva@gmail.com">Contact</a></p></footer>`;
   document.getElementById("site-content").innerHTML = content;
 
   document.querySelectorAll("section[id]").forEach(section => section.classList.add("secao-revela"));

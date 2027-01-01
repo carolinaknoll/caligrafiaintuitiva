@@ -572,6 +572,297 @@ footer {
   transition-delay: .36s;
 }
 
+.home-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.home-hero {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 32px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--azul);
+  text-align: center;
+}
+
+.home-hero h1 {
+  max-width: 900px;
+  margin: 20px auto 14px;
+  color: #245a8f;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+}
+
+.home-hero > .home-wrap > p {
+  max-width: 700px;
+  margin: 0 auto 24px;
+  color: #5b6b80;
+  font-size: 18px;
+}
+
+.home-faixa {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.home-kids {
+  max-width: 760px;
+  width: 100%;
+  margin: 24px auto 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.home-ctas,
+.home-actions,
+.home-trust {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-trust {
+  margin-top: 22px;
+  color: #5b6b80;
+  font-size: 14px;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.home-btn-main {
+  background: var(--azul-cat);
+  color: #fff;
+}
+
+.home-btn-ghost {
+  border: 2px solid var(--azul-cat);
+  color: var(--azul-cat);
+  background: #fff;
+}
+
+.home-metodo,
+.home-apostilas,
+.home-como,
+.home-autora,
+.home-faq,
+.home-jardim {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 56px 0;
+}
+
+.home-metodo,
+.home-como,
+.home-faq {
+  background: #fff;
+}
+
+.home-metodo h2,
+.home-apostilas h2,
+.home-como h2,
+.home-faq h2,
+.home-jardim h2 {
+  text-align: center;
+  color: #245a8f;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.home-lead {
+  max-width: 680px;
+  margin: 10px auto 32px;
+  color: #5b6b80;
+  text-align: center;
+}
+
+.home-steps,
+.home-how {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-how {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+
+.home-step {
+  border-radius: 20px;
+  background: #eef6fd;
+  padding: 22px;
+  text-align: center;
+}
+
+.home-step p,
+.home-how p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
+.home-letters {
+  color: var(--azul-cat);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+
+.home-compare {
+  margin: 26px auto 0;
+  color: #5b6b80;
+  text-align: center;
+  font-weight: 600;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #a9cbe8;
+  border-radius: 20px;
+  background: #eef6fd;
+}
+
+.home-card:last-child {
+  grid-column: 1 / -1;
+  width: calc(50% - 11px);
+  justify-self: center;
+}
+
+.home-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #dde9f4;
+  border: 0;
+  border-radius: 0;
+}
+
+.home-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.home-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.home-card p {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+}
+
+.home-tag {
+  align-self: flex-start;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--azul-cat);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-actions {
+  margin-top: 10px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.home-actions .botao {
+  flex: 1;
+  text-align: center;
+}
+
+.home-number {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--azul-cat);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.home-author-grid {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: center;
+  gap: 28px;
+  max-width: 760px;
+}
+
+.home-author-grid img {
+  width: 190px;
+  height: 190px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-author-grid h2 {
+  text-align: left;
+  color: #245a8f;
+}
+
+.home-faq-wrap {
+  max-width: 760px;
+}
+
+.home-faq details {
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: #eef6fd;
+  padding: 16px 20px;
+}
+
+.home-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.home-faq details p {
+  margin: 8px 0 0;
+  color: #5b6b80;
+}
+
+.home-jardim {
+  background: var(--azul);
+  text-align: center;
+}
+
+.home-jardim-wrap {
+  max-width: 720px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -593,6 +884,52 @@ footer {
 @media (max-width: 760px) {
   body {
     overflow-x: hidden;
+  }
+
+  .home-hero {
+    padding-top: 20px;
+  }
+
+  .home-hero h1 {
+    font-size: 27px;
+  }
+
+  .home-hero > .home-wrap > p {
+    font-size: 16px;
+  }
+
+  .home-metodo,
+  .home-apostilas,
+  .home-como,
+  .home-autora,
+  .home-faq,
+  .home-jardim {
+    padding: 40px 0;
+  }
+
+  .home-steps,
+  .home-how,
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-card:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .home-author-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-author-grid h2 {
+    text-align: center;
+  }
+
+  .home-actions {
+    display: grid;
   }
 
   .header-principal {
