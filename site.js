@@ -101,6 +101,7 @@ document.documentElement.lang = localeData[document.body.dataset.locale].lang;
 
 function nav(locale, page) {
   const data = localeData[locale];
+  const navLabel = locale === "pt" ? "Navegação principal" : locale === "es" ? "Navegación principal" : "Main navigation";
   const items = [
     ["home", data.nav.home], ["annual", data.nav.annual], ["themed", data.nav.themed],
     ["coming", data.nav.coming], ["about", data.nav.about]
@@ -108,11 +109,42 @@ function nav(locale, page) {
   const links = items.map(([key, label]) =>
     `<a href="${data.routes[key]}" class="${page === key ? "ativo" : ""}">${label}</a>`
   ).join("");
-  return `<nav>${links}<div class="idiomas" aria-label="Idioma">
-    <a href="/index.html" class="${locale === "pt" ? "ativo" : ""}">PT</a>
-    <a href="/es/index.html" class="${locale === "es" ? "ativo" : ""}">ES</a>
-    <a href="/en/index.html" class="${locale === "en" ? "ativo" : ""}">EN</a>
-  </div></nav><a class="voltar-topo" href="#site-content" aria-label="${data.labels.back}">↑</a>`;
+  const languageNames = { pt: "Português", es: "Español", en: "English" };
+  const languageLabel = locale === "pt" ? "Idioma" : locale === "es" ? "Idioma" : "Language";
+  const menuLabel = locale === "pt" ? "Abrir menu" : locale === "es" ? "Abrir menú" : "Open menu";
+  const languages = ["pt", "es", "en"].map(targetLocale =>
+    `<a href="${localeData[targetLocale].routes[page] || localeData[targetLocale].routes.home}"
+      class="${locale === targetLocale ? "ativo" : ""}"
+      lang="${localeData[targetLocale].lang}"
+      aria-label="${languageNames[targetLocale]}"
+      ${locale === targetLocale ? 'aria-current="true"' : ""}>${languageNames[targetLocale]}</a>`
+  ).join("");
+  return `<nav class="site-nav" aria-label="${navLabel}">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="${menuLabel}">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <div class="nav-links">${links}</div>
+      <div class="idiomas" aria-label="${languageLabel}">
+        <span class="idiomas-titulo">${languageLabel}</span>
+        ${languages}
+      </div>
+    </div>
+  </nav><a class="voltar-topo" href="#site-content" aria-label="${data.labels.back}">↑</a>`;
+}
+
+function homeLanguageSwitcher(locale) {
+  const languageNames = { pt: "Português", es: "Español", en: "English" };
+  const label = locale === "pt" ? "Escolha o idioma" : locale === "es" ? "Elige el idioma" : "Choose language";
+  return `<div class="home-language" aria-label="${label}">
+    <span>${label}</span>
+    ${["pt", "es", "en"].map(targetLocale =>
+      `<a href="${localeData[targetLocale].routes.home}"
+        class="${locale === targetLocale ? "ativo" : ""}"
+        lang="${localeData[targetLocale].lang}"
+        ${locale === targetLocale ? 'aria-current="true"' : ""}>${languageNames[targetLocale]}</a>`
+    ).join("")}
+  </div>`;
 }
 
 function productCard(product, locale) {
@@ -226,6 +258,7 @@ function homePt(data) {
   return `<header id="topo" class="home-hero">
     <div class="home-wrap">
       <img class="home-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafia Intuitiva">
+      ${homeLanguageSwitcher("pt")}
       <h1>${data.home.title}</h1>
       <p>${data.home.text}</p>
       <div class="home-ctas">
@@ -327,6 +360,7 @@ function homeEs(data) {
   return `<header id="topo" class="home-hero">
     <div class="home-wrap">
       <img class="home-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Caligrafía Intuitiva">
+      ${homeLanguageSwitcher("es")}
       <h1>${data.home.title}</h1>
       <p>${data.home.text}</p>
       <div class="home-ctas">
@@ -431,6 +465,7 @@ function homeEn(data) {
   return `<header id="topo" class="home-hero">
     <div class="home-wrap">
       <img class="home-faixa" src="/images/faixa-caligrafia-intuitiva.jpg" alt="Intuitive Handwriting">
+      ${homeLanguageSwitcher("en")}
       <h1>${data.home.title}</h1>
       <p>${data.home.text}</p>
       <div class="home-ctas">
@@ -544,6 +579,27 @@ function render() {
     });
   }, { threshold: .12 });
   document.querySelectorAll(".secao-revela,.texto-revela,.imagem-revela").forEach(element => revealObserver.observe(element));
+
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector(".nav-menu");
+  if (menuToggle && navMenu) {
+    const closeMenu = () => {
+      menuToggle.setAttribute("aria-expanded", "false");
+      navMenu.classList.remove("aberto");
+    };
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navMenu.classList.toggle("aberto", !isOpen);
+    });
+    navMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".site-nav")) closeMenu();
+    });
+  }
 }
 
 render();
